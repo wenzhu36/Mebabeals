@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>我們的三餐打卡</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8D%99%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1f4;--card:#fff;--ink:#5a3a45;--soft:#a37a88;--pink:#ff8fab;--deep:#d9456f;--line:#ffd3de;--ok:#ffe0e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Zen Maru Gothic","PingFang TC","Noto Sans TC",sans-serif;max-width:520px;margin:0 auto;padding:14px 14px 90px}
+h1{font-size:22px;margin:6px 0 2px}
+.sub{color:var(--soft);font-size:14px;margin:0 0 12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px}
+.card h2{font-size:17px;margin:0 0 8px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--deep);border:2px solid var(--pink)}
+.btn:disabled{opacity:.45}
+input{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px 10px;width:100%;min-width:0}
+.bar{height:16px;background:var(--ok);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pink);border-radius:99px;transition:width .4s}
+.meal{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;padding:10px 0;border-top:2px dashed var(--line)}
+.meal:first-of-type{border-top:0}
+.mname{font-size:18px;font-weight:700}
+.who{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);border-radius:16px;padding:6px 10px;background:var(--bg);display:flex;align-items:center;gap:6px;font-size:14px}
+.chip.on{background:var(--ok);border-color:var(--pink)}
+.chip b{font-size:13px}
+.kc{display:flex;gap:6px;grid-column:1/3;align-items:center;font-size:14px}
+.kc input{width:90px}
+.kc button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal div{aspect-ratio:1;display:grid;place-items:center;border-radius:12px;font-size:14px;border:2px solid transparent}
+.cal .dow{aspect-ratio:auto;color:var(--soft);font-size:12px}
+.cal .d{cursor:pointer;background:var(--bg)}
+.cal .full{background:var(--ok);border-color:var(--pink)}
+.cal .sel{outline:3px solid var(--deep)}
+.cal .part{border-color:var(--line);border-style:dashed}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:2px solid var(--line)}
+nav button{flex:1;max-width:120px;border:0;background:transparent;padding:6px;border-radius:14px;font-size:14px;color:var(--soft)}
+nav button.on{background:var(--ok);color:var(--deep);font-weight:700}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:8px 0}
+.small{font-size:13px;color:var(--soft)}
+.pts{font-size:36px;font-weight:700;color:var(--deep)}
+.calc{position:fixed;inset:0;background:rgba(0,0,0,.4);display:grid;place-items:center;z-index:5}
+.calc .box{background:var(--card);border-radius:22px;padding:14px;width:min(300px,92vw)}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.keys button{padding:12px 0;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:18px}
+.keys .op{background:var(--ok)}
+.disp{text-align:right;font-size:26px;min-height:40px;word-break:break-all}
+
+:root{--bg:#fff6f9;--card:rgba(255,255,255,.92);--ok:#ffdce7;--line:#ffc2d4;color-scheme:light}
+body{background:#fff url(data:image/jpeg;base64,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) repeat top left/190px auto;font-weight:700}
+h1{text-align:center;font-size:25px;color:var(--deep);margin:10px 0 6px;letter-spacing:1px}
+.sub{text-align:center;background:var(--card);border:2px dashed var(--pink);border-radius:99px;padding:4px 14px;width:fit-content;margin:0 auto 14px;color:var(--deep)}
+.card{border:3px dashed var(--pink);border-radius:30px;box-shadow:0 6px 0 var(--line);padding:16px}
+.card h2{color:var(--deep)}
+.btn{box-shadow:0 4px 0 var(--deep);transition:transform .1s,box-shadow .1s}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
+.btn.ghost{box-shadow:none;background:#fff}
+.chip{border-radius:20px;border-width:2px;background:#fff;transition:transform .15s}
+.chip.on{animation:pop .4s}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.pts{text-shadow:2px 2px 0 var(--line)}
+.pts::after{content:" 🎀";font-size:28px}
+.bar{height:22px;border:2px solid var(--pink);background:#fff;padding:2px}
+.bar i{background:repeating-linear-gradient(45deg,#ff8fab 0 10px,#ffb3c7 10px 20px);position:relative;min-width:8px}
+.bar i::after{content:"🍓";position:absolute;right:-10px;top:-6px;font-size:16px}
+.cal .d{background:#fff;border-radius:16px}
+.cal .full{background:var(--ok);border:2px solid var(--pink)}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border:3px solid var(--pink);border-radius:99px;background:rgba(255,255,255,.95);padding:6px 8px;box-shadow:0 5px 0 var(--line)}
+nav button.on{background:var(--pink);color:#fff}
+input{background:#fff;border-radius:16px}
+.meal .mname{color:var(--deep)}
+.tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button{flex:1}label{display:flex;gap:8px;align-items:center;margin:8px 0}.card input{margin:5px 0}.row input{margin:0}
+</style>
+</head>
+<body>
+<h1>🎀 我們的三餐打卡 🎀</h1>
+<p class="sub" id="sub">載入中…</p>
+<div id="app"></div>
+<nav id="nav"></nav>
+<div id="calc"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const MEALS=[['b','早餐','🥐'],['l','午餐','🍱'],['d','晚餐','🍲']];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dk(new Date());
+let db,me,people={},days={},makeups={},rewards={},redeems={},cfg={},sel=today(),view=new Date(),tab='home',ready=0;
+
+async function put(ref,data){try{const s=await ref.get();s.exists?await ref.update(data):await ref.set(data)}catch(e){alert('儲存失敗：可能沒有編輯權限，請房主把你設為「編輯者」或「協作者」')}}
+function sub(col,target){db.collection(col).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());target(o);ready++;draw()},e=>{$('#sub').textContent='讀取失敗：'+(e.message||e.code)})}
+
+
+firebase.initializeApp({apiKey:"AIzaSyCbgUZ_aGoUFgGLhJPUFJG3yLsWYVm-HV0",authDomain:"mebabeals.firebaseapp.com",databaseURL:"https://mebabeals-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"mebabeals",storageBucket:"mebabeals.firebasestorage.app",messagingSenderId:"181551324147",appId:"1:181551324147:web:53b72836df14fccd1b9086"});
+const auth=firebase.auth(),rtdb=firebase.database();
+const hex=s=>[...new TextEncoder().encode(String(s).trim().toLowerCase())].map(b=>b.toString(16).padStart(2,'0')).join('');
+const unhex=x=>{try{return new TextDecoder().decode(new Uint8Array(x.match(/../g).map(a=>parseInt(a,16))))}catch(e){return ''}};
+const FAKE='@mebabeals-checkin.com';
+let regBusy=false,authTab='login',started=false;
+const v=s=>$(s).value;
+const say=t=>{const m=$('#msg');if(m)m.textContent=t};
+const mkdb=room=>({
+  doc:p=>{const r=rtdb.ref('rooms/'+room+'/'+p);return{get:async()=>{const s=await r.get();return{exists:s.exists(),data:()=>s.val()}},set:d=>r.set(d),update:d=>r.update(d),delete:()=>r.remove()}},
+  collection:c=>({onSnapshot:(f,e)=>rtdb.ref('rooms/'+room+'/'+c).on('value',s=>{const docs=[];s.forEach(ch=>{docs.push({id:ch.key,data:()=>ch.val()})});f({docs})},e)})
+});
+function authView(){
+  $('#nav').innerHTML='';$('#sub').textContent='請先登入';
+  let last='';try{last=esc(localStorage.getItem('lastName')||'')}catch(e){}
+  $('#app').innerHTML=`<div class="card"><div class="tabs"><button class="btn ${authTab==='login'?'':'ghost'}" id="tl">登入</button><button class="btn ${authTab==='reg'?'':'ghost'}" id="tr">註冊</button></div>`+(authTab==='login'
+   ?`<input id="ln" placeholder="帳號名稱" value="${last}" autocomplete="username"><input id="lp" type="password" placeholder="密碼" autocomplete="current-password"><label><input type="checkbox" id="lk" checked style="width:auto"> 記住登入狀態</label><button class="btn" id="lg">登入</button> <button class="btn ghost" id="fg">忘記密碼</button>`
+   :`<input id="rn" placeholder="自訂帳號名稱" maxlength="20" autocomplete="username"><input id="rp" type="password" placeholder="密碼（至少 6 碼）" autocomplete="new-password"><input id="re" type="email" placeholder="Email（選填，用來重設密碼）"><label><input type="radio" name="rm" id="rcr" checked style="width:auto"> 我先註冊，建立房間</label><label><input type="radio" name="rm" style="width:auto"> 另一半已建房，我要加入</label><input id="rc" placeholder="邀請碼（建房者自訂 8 字以上；加入者輸入同一組）"><button class="btn" id="rg">註冊</button>`)+`<p class="small" id="msg"></p></div>`;
+  $('#tl').onclick=()=>{authTab='login';authView()};$('#tr').onclick=()=>{authTab='reg';authView()};
+  if($('#lg')){$('#lg').onclick=doLogin;$('#fg').onclick=forgot}else $('#rg').onclick=doReg;
+}
+async function doLogin(){
+  const n=v('#ln').trim(),p=v('#lp');if(!n||!p)return say('請輸入帳號與密碼');
+  try{const s=await rtdb.ref('usernames/'+hex(n)).get();if(!s.exists())return say('帳號或密碼錯誤');
+    await auth.setPersistence($('#lk').checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
+    try{localStorage.setItem('lastName',n)}catch(e){}
+    await auth.signInWithEmailAndPassword(s.val().email,p)}catch(e){say('帳號或密碼錯誤')}
+}
+async function forgot(){
+  const n=prompt('輸入你的帳號名稱');if(!n)return;
+  try{const s=await rtdb.ref('usernames/'+hex(n)).get();if(!s.exists())return alert('找不到這個帳號');
+    const em=s.val().email;if(em.endsWith(FAKE))return alert('這個帳號沒有登記 Email，無法自動重設。請到 Firebase 後台刪除該使用者後重新註冊。');
+    await auth.sendPasswordResetEmail(em);alert('已寄出重設密碼信')}catch(e){alert('操作失敗，請稍後再試')}
+}
+async function doReg(){
+  const name=v('#rn').trim(),pw=v('#rp'),mail=v('#re').trim(),code=v('#rc').trim(),create=$('#rcr').checked;
+  if(!name||pw.length<6)return say('請填帳號名稱，密碼至少 6 碼');
+  if(code.length<(create?8:1))return say(create?'邀請碼至少 8 個字':'請輸入邀請碼');
+  const key=hex(name),ck=hex(code),email=mail||key+FAKE;
+  regBusy=true;say('註冊中…');let cred;
+  try{
+    if((await rtdb.ref('usernames/'+key).get()).exists())throw {m:'這個帳號名稱已被使用'};
+    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+    cred=await auth.createUserWithEmailAndPassword(email,pw);const uid=cred.user.uid;
+    try{
+      let room;
+      if(create){room='r'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);await rtdb.ref('invites/'+ck).set({room,owner:uid})}
+      else{const iv=await rtdb.ref('invites/'+ck).get();if(!iv.exists())throw {m:'邀請碼不正確'};room=iv.val().room;await rtdb.ref('invites/'+ck+'/joiner').set(uid)}
+      await rtdb.ref('rooms/'+room+'/members/'+uid).set({name,code:ck});
+      await rtdb.ref('users/'+uid).set({room,name});
+      await rtdb.ref('usernames/'+key).set({email});
+    }catch(e){await cred.user.delete().catch(()=>{});throw e}
+    regBusy=false;startApp(auth.currentUser);
+  }catch(e){regBusy=false;
+    const c=e.code||'';
+    say(e.m||(c==='auth/email-already-in-use'?'這個 Email 已被使用':c==='auth/invalid-email'?'Email 格式不正確':c==='auth/weak-password'?'密碼太簡單':/PERMISSION/.test(e.message||c)?'邀請碼已被使用、不正確，或房間已滿':'註冊失敗，請稍後再試'));
+    if(!cred)auth.signOut().catch(()=>{});
+  }
+}
+async function startApp(u){
+  if(started)return;started=true;me=u.uid;
+  try{const s=await rtdb.ref('users/'+me).get();
+    if(!s.exists()){started=false;alert('這個帳號沒有房間資料');return auth.signOut()}
+    db=mkdb(s.val().room)}catch(e){started=false;$('#sub').textContent='讀取失敗，請重新整理';return}
+  sub('members',o=>people=o);sub('days',o=>days=o);sub('makeups',o=>makeups=o);
+  sub('rewards',o=>rewards=o);sub('redeems',o=>redeems=o);sub('cfg',o=>cfg=o.main||{});
+}
+auth.onAuthStateChanged(u=>{if(regBusy)return;u?startApp(u):authView()});
+
+const ids=()=>Object.keys(people).sort();
+const other=()=>ids().find(i=>i!==me);
+const nm=i=>people[i]?esc(people[i].name||'未命名'):'對方';
+const both=()=>ids().length>=2;
+const mealDone=(d,m)=>both()&&ids().every(i=>days[d]&&days[d]['c_'+m+'_'+i]);
+const dayDone=d=>MEALS.every(([m])=>mealDone(d,m));
+const startDate=()=>cfg.start||null;
+const doneDays=()=>Object.keys(days).filter(d=>(!startDate()||d>=startDate())&&dayDone(d)).length;
+const spent=()=>Object.values(redeems).reduce((a,r)=>a+(r.cost||0),0);
+const earned=()=>doneDays();
+const goalId=()=>{const e=Object.entries(rewards);if(!e.length)return null;if(rewards[cfg.goal])return cfg.goal;return e.sort((a,b)=>a[1].cost-b[1].cost)[0][0]};
+const balance=()=>earned()-spent();
+const monthKey=()=>today().slice(0,7);
+const quotaUsed=()=>Object.values(makeups).filter(m=>m.old&&m.status!=='no'&&m.reqMonth===monthKey()).length;
+const diffDays=d=>Math.round((new Date(today())-new Date(d))/864e5);
+
+function draw(){
+  if(!db)return;
+  const app=$('#app');
+  if(ready<6){return}
+  if(!people[me]){$('#sub').textContent='載入中…';return}
+  $('#sub').textContent=both()?`${people[me].name} ＆ ${nm(other())}`:'等另一半用同一個連結加入…';
+  $('#nav').innerHTML=[['home','今天'],['cal','月曆'],['gift','獎品'],['more','設定']].map(([k,l])=>`<button data-t="${k}" class="${tab===k?'on':''}">${l}</button>`).join('');
+  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
+  app.innerHTML=({home:homeV,cal:calV,gift:giftV,more:moreV})[tab]();
+  bind();
+}
+
+function progressCard(){
+  const n=doneDays(),g=rewards[goalId()],b=balance(),pct=g?Math.min(1,b/g.cost)*100:0;
+  const txt=g?(b>=g.cost?`可以兌換「${esc(g.name)}」啦 🎉`:`再 ${g.cost-b} 點就能換「${esc(g.name)}」`):'先到「獎品」新增一個想要的獎品吧';
+  return `<div class="card"><div class="row"><div><div class="small">可用點數</div><div class="pts">${b} 點</div></div><div class="small" style="text-align:right">已完成 ${n} 天<br>目標：${g?esc(g.name)+'（'+g.cost+' 點）':'尚未設定'}</div></div><div class="bar"><i style="width:${pct}%"></i></div><p class="small" style="margin:6px 0 0">${txt}</p></div>`;
+}
+
+function mealRows(d){
+  const isToday=d===today();
+  return MEALS.map(([m,l,e])=>{
+    const chips=ids().map(i=>{
+      const on=days[d]&&days[d]['c_'+m+'_'+i],k=days[d]&&days[d]['k_'+m+'_'+i];
+      const mine=i===me;
+      return `<button class="chip ${on?'on':''}" ${mine&&isToday&&!on?`data-chk="${m}"`:''} ${mine&&!isToday&&!on?`data-mk="${m}"`:''} ${!mine||on?'disabled':''}><b>${nm(i)}</b>${on?'✅':(mine?(isToday?'點我打卡':'申請補打'):'未打卡')}${k!=null?` · ${k}大卡`:''}</button>`;
+    }).join('');
+    const mk=days[d]&&days[d]['k_'+m+'_'+me];
+    return `<div class="meal"><div class="mname">${e} ${l}${mealDone(d,m)?' 🎉':''}</div><div class="who">${chips}</div>
+    <div class="kc">我的卡路里 <input type="number" inputmode="numeric" min="0" data-kin="${m}" value="${mk!=null?mk:''}" placeholder="選填"><button data-calc="${m}">🧮</button><button data-ksave="${m}">存</button></div></div>`;
+  }).join('');
+}
+
+function homeV(){
+  const pend=Object.entries(makeups).filter(([id,x])=>x.status==='pending'&&x.by!==me);
+  const mine=Object.values(makeups).filter(x=>x.status==='pending'&&x.by===me).length;
+  return progressCard()+
+  (pend.length?`<div class="card"><h2>🔔 等你確認的補打卡</h2>${pend.map(([id,x])=>`<div class="row"><span>${nm(x.by)}：${x.date} ${MEALS.find(a=>a[0]===x.meal)[1]}${x.old?'（無限期）':''}</span><span><button class="btn" data-ok="${id}">確認</button> <button class="btn ghost" data-no="${id}">拒絕</button></span></div>`).join('')}</div>`:'')+
+  `<div class="card"><div class="row"><h2>${sel===today()?'今天':sel}</h2>${sel!==today()?'<button class="btn ghost" data-sel="'+today()+'">回到今天</button>':''}</div>${mealRows(sel)}${sel!==today()?`<p class="small">過去的日子：點「申請補打」，等對方確認。${mine?`（你有 ${mine} 筆等待中）`:''}</p>`:''}</div>`;
+}
+
+function calV(){
+  const y=view.getFullYear(),m=view.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+  let h=['日','一','二','三','四','五','六'].map(x=>`<div class="dow">${x}</div>`).join('')+'<div></div>'.repeat(first);
+  for(let i=1;i<=n;i++){const d=`${y}-${pad(m+1)}-${pad(i)}`;const c=MEALS.filter(([k])=>mealDone(d,k)).length;
+    h+=`<div class="d ${dayDone(d)?'full':c?'part':''} ${d===sel?'sel':''}" data-sel="${d}" data-go="1">${dayDone(d)?'🌸':i}</div>`}
+  return `<div class="card"><div class="row"><button class="btn ghost" data-mo="-1">‹</button><h2 style="margin:0">${y} 年 ${m+1} 月</h2><button class="btn ghost" data-mo="1">›</button></div><div class="cal">${h}</div><p class="small">🌸 = 三餐兩人都完成。點日期可查看或補打卡。</p></div>`+progressCard();
+}
+
+function giftV(){
+  const rs=Object.entries(rewards),log=Object.values(redeems).sort((a,b)=>b.at-a.at);
+  return progressCard()+`<div class="card"><h2>🎁 獎品清單 ✨</h2>${rs.length?rs.map(([id,r])=>`<div class="row"><span>${esc(r.name)} <b>${r.cost} 點</b></span><span><button class="btn ghost" data-goal="${id}">${goalId()===id?'⭐':'☆'}</button> <button class="btn" data-rd="${id}" ${balance()<r.cost?'disabled':''}>兌換</button> <button class="btn ghost" data-rm="${id}">刪</button></span></div>`).join(''):'<p class="small">還沒有獎品，先新增一個吧</p>'}
+  <div class="row"><input id="rn" placeholder="獎品名稱" maxlength="30"><input id="rc" type="number" inputmode="numeric" min="1" value="1" style="width:70px"><button class="btn" id="radd">新增</button></div></div>
+  <div class="card"><h2>📒 兌換紀錄 💌</h2>${log.length?log.map(r=>`<div class="small">${new Date(r.at).toLocaleDateString('zh-TW')}　${esc(r.name)}（${r.cost} 點）· ${nm(r.by)}確認</div>`).join(''):'<p class="small">還沒有兌換紀錄</p>'}</div>`;
+}
+
+function moreV(){
+  return `<div class="card"><h2>⚙️ 設定</h2><div class="row"><span>你的暱稱</span><input id="nn" value="${esc(people[me].name)}" style="width:50%"></div>
+  <div class="row"><span>累積起算日</span><input id="sd" type="date" value="${esc(cfg.start||'')}" style="width:55%"></div><p class="small">留空 = 全部計入。</p>
+  <button class="btn" id="saveset">儲存設定</button></div>
+  <div class="card"><h2>補打卡額度</h2><p class="small">7 天內可直接申請補打卡。超過 7 天的，兩人每月共用 3 次，本月已用 ${quotaUsed()} 次。</p></div>
+  <div class="card"><h2>🔐 帳號</h2><p class="small">邀請碼：${esc(unhex((people[me]||{}).code||''))}（另一半註冊時需要）</p><button class="btn ghost" id="lo">登出</button></div>
+  <div class="card small">第二版將加入：請假日、連續天數、資料備份、主題圖片與頭貼。</div>`;
+}
+
+function bind(){
+  const q=(s,f)=>document.querySelectorAll(s).forEach(f);
+  q('[data-sel]',b=>b.onclick=()=>{sel=b.dataset.sel;if(b.dataset.go)tab='home';draw()});
+  q('[data-mo]',b=>b.onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+ +b.dataset.mo,1);draw()});
+  q('[data-chk]',b=>b.onclick=()=>put(db.doc('days/'+sel),{['c_'+b.dataset.chk+'_'+me]:true}));
+  q('[data-ksave]',b=>b.onclick=()=>{const v=document.querySelector(`[data-kin="${b.dataset.ksave}"]`).value;put(db.doc('days/'+sel),{['k_'+b.dataset.ksave+'_'+me]:v===''?null:Math.max(0,Math.round(+v))})});
+  q('[data-calc]',b=>b.onclick=()=>openCalc(b.dataset.calc));
+  q('[data-mk]',b=>b.onclick=()=>{
+    const d=sel,old=diffDays(d)>7;
+    if(old&&quotaUsed()>=3){alert('本月 3 次無限期補打卡已用完');return}
+    if(old&&!confirm('超過 7 天，會用掉本月共用的 3 次額度之一，確定嗎？'))return;
+    put(db.doc('makeups/'+Date.now()+'_'+me),{by:me,date:d,meal:b.dataset.mk,old,status:'pending',reqMonth:monthKey()}).then(()=>alert('已送出，等對方確認'));
+  });
+  q('[data-ok]',b=>b.onclick=async()=>{const x=makeups[b.dataset.ok];await put(db.doc('days/'+x.date),{['c_'+x.meal+'_'+x.by]:true});put(db.doc('makeups/'+b.dataset.ok),{status:'ok'})});
+  q('[data-no]',b=>b.onclick=()=>put(db.doc('makeups/'+b.dataset.no),{status:'no'}));
+  q('[data-goal]',b=>b.onclick=()=>put(db.doc('cfg/main'),{goal:b.dataset.goal}));
+  const lo=$('#lo');if(lo)lo.onclick=async()=>{await auth.signOut();location.reload()};
+  const ra=$('#radd');if(ra)ra.onclick=()=>{const n=$('#rn').value.trim(),c=Math.max(1,Math.round(+$('#rc').value||1));if(n)put(db.doc('rewards/r'+Date.now()),{name:n,cost:c})};
+  q('[data-rm]',b=>b.onclick=()=>{if(confirm('刪除這個獎品？'))db.doc('rewards/'+b.dataset.rm).delete()});
+  q('[data-rd]',b=>b.onclick=()=>{const r=rewards[b.dataset.rd];if(balance()>=r.cost&&confirm(`兌換「${r.name}」（${r.cost} 點）？`))put(db.doc('redeems/x'+Date.now()),{name:r.name,cost:r.cost,by:me,at:Date.now()})});
+  const ss=$('#saveset');if(ss)ss.onclick=async()=>{const v=$('#nn').value.trim();if(v)await put(db.doc('members/'+me),{name:v});await put(db.doc('cfg/main'),{start:$('#sd').value||''});alert('已儲存')};
+}
+
+function openCalc(meal){
+  let ex='';
+  const box=$('#calc');
+  const paint=()=>{box.innerHTML=`<div class="calc"><div class="box"><div class="small">算好後填入這餐</div><div class="disp">${esc(ex)||'0'}</div><div class="keys">${['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','C','+'].map(k=>`<button class="${'÷×−+'.includes(k)?'op':''}" data-k="${k}">${k}</button>`).join('')}<button data-k="=" class="op" style="grid-column:span 2">＝</button><button class="btn" data-k="ok" style="grid-column:span 2">填入</button></div><div class="row"><button class="btn ghost" data-k="x" style="margin:auto">取消</button></div></div></div>`;
+    box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+      if(k==='C')ex='';else if(k==='x'){box.innerHTML='';return}
+      else if(k==='='||k==='ok'){const v=calc(ex);if(v===null)return;ex=String(v);if(k==='ok'){box.innerHTML='';const i=document.querySelector(`[data-kin="${meal}"]`);i.value=Math.max(0,Math.round(v));return}}
+      else ex+=k;paint()})};
+  paint();
+}
+function calc(s){
+  const t=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
+  if(!/^[0-9+\-*/. ]+$/.test(t))return null;
+  try{const v=Function('"use strict";return ('+t+')')();return isFinite(v)?Math.round(v*100)/100:null}catch(e){return null}
+}
+</script>
+</body>
+</html>
